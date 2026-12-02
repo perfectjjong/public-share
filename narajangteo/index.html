@@ -203,26 +203,14 @@
   </div>
   <p class="resultline" id="resultLine"></p>
 
-  <section class="block" id="secS">
-    <div class="sec-head"><h2>① 시흥시 · 금액 무관 전체</h2><span class="cnt" id="secSCnt"></span></div>
-    <p class="sec-desc">공사 지역이 시흥시인 상하수도 공고는 추정가격과 상관없이 전부 표시합니다. 시흥시 긴급누수복구도 여기에 포함됩니다.</p>
-    <div id="listS"></div>
-  </section>
-
-  <section class="block" id="secO">
-    <div class="sec-head"><h2>② 시흥 외 경기도 · 추정가격 2억 이상</h2><span class="cnt" id="secOCnt"></span></div>
-    <p class="sec-desc">시흥시를 제외한 경기도 지역의 상하수도 공고 중 추정가격 200,000,000원 이상인 공고만 표시합니다. 긴급누수복구는 시흥 외 지역 건을 제외하므로 이 구간에도 들어오지 않습니다.</p>
-    <div id="listO"></div>
-  </section>
-
   <section class="block" id="secAll">
-    <div class="sec-head"><h2>전체 공고 (조건 충족)</h2><span class="cnt" id="secAllCnt"></span><span class="hint">마감이 지난 공고는 자동으로 빠집니다</span></div>
-    <p class="sec-desc">스냅샷 조건 충족 1건 중 현재 입찰 가능한 공고만 마감일 순으로 표시합니다. 위 ①·②를 합친 전체 목록입니다. 업종은 원본 데이터(mainCnsttyNm) 값을 그대로 표시합니다.</p>
+    <div class="sec-head"><h2>1. 입찰 가능 리스트 / 입찰전 목록</h2><span class="cnt" id="secAllCnt"></span><span class="hint">마감이 지난 공고는 자동으로 빠집니다</span></div>
+    <p class="sec-desc">조건 충족 공고 중 현재 입찰 가능한 공고만 마감일 순으로 표시합니다. 조건은 그대로입니다: 시흥시는 금액 무관 전체, 시흥 외 경기도는 추정가격 200,000,000원 이상만, 긴급누수복구는 시흥시 건만 포함합니다. 업종은 원본 데이터(mainCnsttyNm) 값을 그대로 표시합니다.</p>
     <div id="listAll"></div>
   </section>
 
   <section class="block" id="secMy">
-    <div class="sec-head"><h2>내가 참여한 공고</h2><span class="cnt" id="secMyCnt"></span><span class="hint">개찰일시 순 정렬</span></div>
+    <div class="sec-head"><h2>2. 내가 참여한 공고</h2><span class="cnt" id="secMyCnt"></span><span class="hint">개찰일시 순 정렬</span></div>
     <p class="sec-desc">직접 입찰에 참여한 공고 11건입니다. 나라장터 낙찰정보서비스로 매일 개찰결과를 확인해 갱신합니다 (최근 확인: 2026-12-02 KST). 2026-12-01 11:00 개찰한 6건은 <strong>개찰완료</strong>로 1순위 업체·투찰금액·투찰률을 표시합니다. 1순위는 개찰 시점 순위이며 낙찰자 최종 결정은 아직 발표되지 않았습니다. 나머지 5건은 개찰 전입니다.</p>
     <div id="listMy"></div>
   </section>
@@ -389,8 +377,6 @@ function render(){
     return 0;
   }
 
-  var listS = biddable.filter(function(n){ return n.bucketS; }).filter(passes).sort(sorter);
-  var listO = biddable.filter(function(n){ return n.bucketO; }).filter(passes).sort(sorter);
   var listAll = biddable.filter(passes).sort(sorter);
 
   // 요약 건수: 검색/필터와 무관하게 현재 입찰 가능 기준
@@ -402,15 +388,9 @@ function render(){
   document.getElementById('cntAll').textContent = biddable.length;
   document.getElementById('cntSoon').textContent = cntSoon;
 
-  document.getElementById('secSCnt').textContent = listS.length + '건';
-  document.getElementById('secOCnt').textContent = listO.length + '건';
   document.getElementById('secAllCnt').textContent = listAll.length + '건';
 
   var filtered = (q || region);
-  document.getElementById('listS').innerHTML = tableHtml(listS, now) ||
-    emptyHtml('현재 투찰 가능한 시흥시 상하수도 공고가 없습니다', filtered ? '검색·필터 조건에 맞는 입찰 가능 공고가 없습니다.' : '스냅샷 기준 시흥시 공고는 0건입니다. 새 공고가 나오면 매일 09:00 KST 추출에 반영됩니다.');
-  document.getElementById('listO').innerHTML = tableHtml(listO, now) ||
-    emptyHtml('표시할 공고가 없습니다', filtered ? '검색·필터 조건에 맞는 입찰 가능 공고가 없습니다.' : '현재 입찰 가능한 시흥 외 경기도 2억 이상 공고가 없습니다.');
   document.getElementById('listAll').innerHTML = tableHtml(listAll, now) ||
     emptyHtml('현재 입찰 가능한 공고가 없습니다', '스냅샷 조건 충족 1건의 마감일시가 지났습니다. 다음 자동 추출(매일 09:00 KST) 결과를 기다려 주세요.');
 
