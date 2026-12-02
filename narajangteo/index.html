@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>나라장터 상하수도 공고 대시보드</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --line:#d9e0e6;
+    --text:#14202a; --muted:#5b6b7a; --accent:#0b6e4f; --accent-soft:#e3f2ec;
+    --warn:#9a5b00; --warn-soft:#fdf0d5; --danger:#b42318; --danger-soft:#fdecea;
+    --link:#0b5cad; --chip:#e8eef3;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f151a; --surface:#18222b; --surface2:#1f2d39; --line:#2c3d4b;
+      --text:#e8eef3; --muted:#9db0bf; --accent:#3ecf9a; --accent-soft:#12362a;
+      --warn:#f2b04a; --warn-soft:#3a2c10; --danger:#ff8a80; --danger-soft:#3d1a17;
+      --link:#7db8f0; --chip:#223140;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;font-size:15px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--link)}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+  /* header */
+  .hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px}
+  .hero h1{font-size:clamp(22px,4.5vw,32px);line-height:1.25;margin:0 0 6px;letter-spacing:-.02em}
+  .hero .sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+  .basebox{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+  .base{flex:1 1 240px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .base .k{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+  .base .v{font-size:17px;font-weight:800;margin-top:2px}
+  .base .d{font-size:13px;color:var(--muted);margin-top:2px}
+  .criteria{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .criteria span{background:var(--chip);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+  .note{font-size:13.5px;color:var(--muted);margin-top:12px}
+  .note strong{color:var(--text)}
+  /* summary */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card .label{font-size:13px;color:var(--muted);font-weight:700}
+  .card .num{font-size:32px;font-weight:800;line-height:1.15;margin:4px 0 2px}
+  .card .num small{font-size:16px;font-weight:700}
+  .card .desc{font-size:13px;color:var(--muted)}
+  .card.hl{border-color:var(--accent);background:var(--accent-soft)}
+  /* controls */
+  .controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  .field{display:flex;flex-direction:column;gap:5px;flex:1 1 180px}
+  .field.grow{flex:2 1 260px}
+  .field label{font-size:13px;font-weight:700;color:var(--muted)}
+  .field input,.field select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:15px;min-height:44px}
+  .resultline{font-size:13.5px;color:var(--muted);margin:10px 2px 0}
+  /* sections */
+  section.block{margin-top:26px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:4px}
+  .sec-head h2{font-size:19px;margin:0;letter-spacing:-.01em}
+  .sec-head .cnt{font-weight:800;color:var(--accent)}
+  .sec-head .hint{font-size:13.5px;color:var(--muted)}
+  .sec-desc{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;color:var(--muted);font-size:14.5px}
+  .empty strong{color:var(--text);display:block;font-size:15.5px;margin-bottom:4px}
+  /* table */
+  .tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{background:var(--surface2);text-align:left;padding:11px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  .ntce{font-weight:700;text-decoration:none;line-height:1.4;display:inline-block;padding:2px 0}
+  .ntce:hover{text-decoration:underline}
+  .no{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .amt{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .amt .won{font-weight:700}
+  .amt .eok{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  th.amt-h{text-align:right}
+  .dday{display:inline-block;font-weight:800;font-size:12.5px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .dday.soon{background:var(--danger-soft);color:var(--danger)}
+  .dday.mid{background:var(--warn-soft);color:var(--warn)}
+  .dday.far{background:var(--accent-soft);color:var(--accent)}
+  .dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .dt .t{color:var(--muted);font-size:13px}
+  @media(max-width:860px){
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tbody td{border-bottom:none;padding:4px 14px}
+    tbody tr{border-bottom:1px solid var(--line);padding:10px 0}
+    tbody tr:last-child{border-bottom:none}
+    td::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:1px}
+    td.c-title::before{content:"공고명"}
+    .amt{text-align:left}
+    .amt .eok{display:inline;margin-left:6px}
+  }
+  /* my bids */
+  .status{display:inline-block;font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--chip);color:var(--text)}
+  .status.past{background:var(--warn-soft);color:var(--warn)}
+  .status.done{background:var(--accent-soft);color:var(--accent)}
+  .status-note{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .winner{margin-top:5px;font-size:13.5px;line-height:1.5}
+  .winner .wname{font-weight:800}
+  .winner .wamt{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .winner .wmeta{display:block;font-size:12.5px;color:var(--muted)}
+  tbody tr.past-open td{background:var(--warn-soft)}
+  @media(max-width:860px){ tbody tr.past-open{background:var(--warn-soft)} }
+  footer{margin-top:34px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .hidden-row{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>나라장터 상하수도 공고 대시보드</h1>
+    <p class="sub">경기도 상수도·하수도 공사 공고 중 <strong>지금 입찰 가능한 공고만</strong> 보여줍니다. 입찰 마감일시(KST)가 지난 공고는 목록과 건수에서 자동으로 제외됩니다.</p>
+
+    <div class="basebox">
+      <div class="base">
+        <div class="k">기준일자 · 기준 시각 (데이터 스냅샷)</div>
+        <div class="v">2026년 11월 30일 (월) 14:31 KST</div>
+        <div class="d">최근 45일 공사 공고 20,378건 중 새 조건 충족 1건 (시흥 외 2억 미만 12건 · 시흥 외 긴급누수복구 8건 제외)</div>
+      </div>
+      <div class="base">
+        <div class="k">현재 시각 (KST) · 입찰 가능 판정 기준</div>
+        <div class="v" id="nowKst">—</div>
+        <div class="d">마감일시가 현재 시각보다 남은 공고만 표시 · 마감 임박 순 정렬</div>
+      </div>
+      <div class="base">
+        <div class="k">매일 자동 추출</div>
+        <div class="v">매일 09:00 KST</div>
+        <div class="d">이 페이지는 2026-11-30 14:31 KST 스냅샷이며, 다음 추출 결과가 반영되면 갱신됩니다.</div>
+      </div>
+    </div>
+
+    <div class="criteria" aria-label="추출 기준">
+      <span>공고명에 상수도·하수도 포함</span>
+      <span>시흥시: 금액 무관 전체</span>
+      <span>시흥 외 경기도: 추정가격 2억 이상만</span>
+      <span>긴급누수복구는 시흥시 건만 포함 · 시흥 외 제외 (해당 지역 업체만 입찰 가능)</span>
+      <span>상태: 투찰 가능 (마감 전)</span>
+      <span>금액 기준: 추정가격</span>
+      <span>출처: 나라장터 (공공데이터포털 API)</span>
+    </div>
+    <p class="note"><strong>조건은 두 갈래입니다.</strong> ① 시흥시는 금액과 상관없이 상하수도 공고 전체를 보여줍니다. ② 시흥 외 경기도 지역은 추정가격 2억 원 이상인 공고만 보여줍니다. 긴급누수복구는 시흥시 건만 포함하고, 시흥 외 경기도 지역 건은 해당 지역 업체만 입찰할 수 있어 제외합니다. 공고명을 누르면 나라장터 상세 공고로 이동합니다. 입찰 제출은 사업자 인증서 서명과 본인 신원확인이 필요해 이 대시보드에서는 공고 확인까지만 다룹니다.</p>
+  </header>
+
+  <div class="cards" role="group" aria-label="요약">
+    <div class="card hl">
+      <div class="label">시흥시 · 금액 무관 전체</div>
+      <div class="num"><span id="cntS">–</span><small> 건</small></div>
+      <div class="desc">스냅샷 기준 0건 · 현재 입찰 가능 건수</div>
+    </div>
+    <div class="card">
+      <div class="label">시흥 외 경기도 · 추정가격 2억 이상</div>
+      <div class="num"><span id="cntO">–</span><small> 건</small></div>
+      <div class="desc">스냅샷 기준 1건 · 현재 입찰 가능 건수</div>
+    </div>
+    <div class="card">
+      <div class="label">전체 (조건 충족)</div>
+      <div class="num"><span id="cntAll">–</span><small> 건</small></div>
+      <div class="desc">스냅샷 기준 1건 · 현재 입찰 가능 건수</div>
+    </div>
+    <div class="card">
+      <div class="label">마감 임박 · 3일 이내</div>
+      <div class="num"><span id="cntSoon">–</span><small> 건</small></div>
+      <div class="desc">현재 시각 기준 마감까지 72시간 이내</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="field grow">
+      <label for="q">검색 (공고명 · 공고번호 · 기관)</label>
+      <input id="q" type="search" placeholder="예: 하수도 준설, 과천, R26BK0185" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="region">지역 필터</label>
+      <select id="region">
+        <option value="">전체 지역</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort">정렬</label>
+      <select id="sort">
+        <option value="closeAsc">마감일 빠른 순 (기본)</option>
+        <option value="closeDesc">마감일 늦은 순</option>
+        <option value="amtDesc">추정가격 높은 순</option>
+        <option value="amtAsc">추정가격 낮은 순</option>
+      </select>
+    </div>
+  </div>
+  <p class="resultline" id="resultLine"></p>
+
+  <section class="block" id="secS">
+    <div class="sec-head"><h2>① 시흥시 · 금액 무관 전체</h2><span class="cnt" id="secSCnt"></span></div>
+    <p class="sec-desc">공사 지역이 시흥시인 상하수도 공고는 추정가격과 상관없이 전부 표시합니다. 시흥시 긴급누수복구도 여기에 포함됩니다.</p>
+    <div id="listS"></div>
+  </section>
+
+  <section class="block" id="secO">
+    <div class="sec-head"><h2>② 시흥 외 경기도 · 추정가격 2억 이상</h2><span class="cnt" id="secOCnt"></span></div>
+    <p class="sec-desc">시흥시를 제외한 경기도 지역의 상하수도 공고 중 추정가격 200,000,000원 이상인 공고만 표시합니다. 긴급누수복구는 시흥 외 지역 건을 제외하므로 이 구간에도 들어오지 않습니다.</p>
+    <div id="listO"></div>
+  </section>
+
+  <section class="block" id="secAll">
+    <div class="sec-head"><h2>전체 공고 (조건 충족)</h2><span class="cnt" id="secAllCnt"></span><span class="hint">마감이 지난 공고는 자동으로 빠집니다</span></div>
+    <p class="sec-desc">스냅샷 조건 충족 1건 중 현재 입찰 가능한 공고만 마감일 순으로 표시합니다. 위 ①·②를 합친 전체 목록입니다. 업종은 원본 데이터(mainCnsttyNm) 값을 그대로 표시합니다.</p>
+    <div id="listAll"></div>
+  </section>
+
+  <section class="block" id="secMy">
+    <div class="sec-head"><h2>내가 참여한 공고</h2><span class="cnt" id="secMyCnt"></span><span class="hint">개찰일시 순 정렬</span></div>
+    <p class="sec-desc">직접 입찰에 참여한 공고 11건입니다. 나라장터 낙찰정보서비스로 매일 개찰결과를 확인해 갱신합니다 (최근 확인: 2026-12-01 KST). 2026-12-01 11:00 개찰한 5건은 <strong>개찰완료</strong>로 1순위 업체·투찰금액·투찰률을 표시합니다. 1순위는 개찰 시점 순위이며 낙찰자 최종 결정은 아직 발표되지 않았습니다. 나머지 6건은 개찰 전입니다.</p>
+    <div id="listMy"></div>
+  </section>
+
+  <footer>
+    데이터 기준: 2026-11-30 14:31 KST 스냅샷 (최근 45일, 전체 공사 공고 20,378건 수집). 조건: 시흥시는 금액 무관 전체, 시흥 외 경기도는 추정가격 2억 원 이상만 — 충족 1건, 제외 20건 (파주 10건·용인 변류실 2건은 시흥 외 2억 미만, 용인 긴급누수복구 8건은 시흥 외 지역이라 제외). 매일 09:00 KST에 같은 기준으로 자동 추출합니다. 마감 D-day와 입찰 가능 여부는 이 페이지를 여는 순간의 한국시간(KST) 기준으로 계산합니다. 금액 단위는 원이며, 억 단위는 참고용 요약입니다. 실제 투찰 전에는 나라장터 상세 공고에서 자격·업종·지역제한을 반드시 다시 확인하세요.
+  </footer>
+</div>
+
+<script>
+var NOTICES = [
+{"no":"R26BK01857936","ord":"000","name":"2027년 하수도 준설공사(연간단가)","instt":"경기도 과천시","region":"경기도 과천시","type":"상ㆍ하수도설비공사업","presmpt":342720000,"bdgt":376992000,"close":"2026-12-04T10:00:00+09:00","open":"2026-12-04T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857936&bidPbancOrd=000","bucketS":false,"bucketO":true}
+];
+
+// 내가 참여한 공고 11건 · 개찰일시 오름차순
+// 개찰결과: 나라장터 낙찰정보서비스 조회 (2026-12-01 KST 확인, 매일 확인해 갱신)
+// 2026-12-01 11:00 개찰 5건은 개찰완료 — 1순위 업체·투찰금액·투찰률·참가업체 수 기록, 낙찰자 최종 결정은 아직 없음
+// winner가 없는 건은 개찰 전
+var MY_BIDS = [
+{"no":"R26BK01848653","kind":"공사","name":"소사본동 190-3번지 일원 하수암거 이설공사","instt":"경기도 부천시 소사구","presmpt":236672727,"close":"2026-12-01T10:00:00+09:00","open":"2026-12-01T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01848653&bidPbancOrd=000","winner":{"name":"(주)예림건설","amt":235962910,"rate":91.32,"partcpnt":974}},
+{"no":"R26BK01844107","kind":"공사","name":"옥천면 용천리 오수관로 정비사업","instt":"경기도 양평군 환경사업소","presmpt":302540000,"close":"2026-12-01T10:00:00+09:00","open":"2026-12-01T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01844107&bidPbancOrd=000","winner":{"name":"주식회사 티이엔지니어링","amt":301236200,"rate":90.531,"partcpnt":1012}},
+{"no":"R26BK01844037","kind":"공사","name":"옥천면 아신1리 오수관로 설치공사","instt":"경기도 양평군 환경사업소","presmpt":318310000,"close":"2026-12-01T10:00:00+09:00","open":"2026-12-01T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01844037&bidPbancOrd=000","winner":{"name":"신동운건설 주식회사","amt":316213360,"rate":90.259,"partcpnt":1010}},
+{"no":"R26BK01841838","kind":"공사","name":"단월면 삼가리 오수관로 정비사업","instt":"경기도 양평군 환경사업소","presmpt":835610000,"close":"2026-12-01T10:00:00+09:00","open":"2026-12-01T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01841838&bidPbancOrd=000","winner":{"name":"유한회사 에스디건설","amt":821705336,"rate":90.713,"partcpnt":893}},
+{"no":"R26BK01854629","kind":"공사","name":"2026년 수도 계량기 교체 연간단가(2차-2권역)","instt":"경기도 시흥시","presmpt":149190000,"close":"2026-12-01T10:00:00+09:00","open":"2026-12-01T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854629&bidPbancOrd=000","winner":{"name":"소래상수도주식회사","amt":146737490,"rate":90.601,"partcpnt":40}},
+{"no":"R26BK01862044","kind":"공사","name":"2026년 하수관로 준설 연간단가(2권역 3차)","instt":"경기도 시흥시","presmpt":89909091,"close":"2026-12-03T10:00:00+09:00","open":"2026-12-03T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862044&bidPbancOrd=000"},
+{"no":"R26BK01862024","kind":"공사","name":"2026년 하수관로 준설 연간단가(1권역 3차)","instt":"경기도 시흥시","presmpt":89909091,"close":"2026-12-03T10:00:00+09:00","open":"2026-12-03T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862024&bidPbancOrd=000"},
+{"no":"R26BK01854598","kind":"물품","name":"평창강 평창읍(천동)지구 하천정비사업(5차) 잡석(망태석)","instt":"기후에너지환경부 원주지방환경청","presmpt":87000000,"close":"2026-12-03T10:00:00+09:00","open":"2026-12-03T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854598&bidPbancOrd=000"},
+{"no":"R26BK01857936","kind":"공사","name":"2027년 하수도 준설공사(연간단가)","instt":"경기도 과천시","presmpt":342720000,"close":"2026-12-04T10:00:00+09:00","open":"2026-12-04T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857936&bidPbancOrd=000"},
+{"no":"R26BK01860785","kind":"공사","name":"양지읍 제일리 291번지 일원 배수관로 설치공사","instt":"경기도 용인시","presmpt":225700000,"close":"2026-12-07T11:00:00+09:00","open":"2026-12-07T12:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860785&bidPbancOrd=000"},
+{"no":"R26BK01863412","kind":"용역","name":"2027년 양평군 소규모수도시설 운영·관리용역","instt":"경기도 양평군 수도사업소","presmpt":230818180,"close":"2026-12-08T10:00:00+09:00","open":"2026-12-08T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863412&bidPbancOrd=000"}
+];
+
+function fmtWon(n){ return n.toLocaleString('ko-KR') + '원'; }
+function fmtEok(n){
+  var e = n/100000000;
+  var s = (Math.round(e*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2});
+  return '약 ' + s + '억 원';
+}
+function kstParts(d){
+  var f = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short'});
+  return f.format(d);
+}
+function fmtDt(iso){
+  var d = new Date(iso);
+  var f = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',weekday:'short'});
+  var t = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false});
+  return f.format(d) + ' <span class="t">' + t.format(d) + '</span>';
+}
+function kstDateOnly(d){
+  var f = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+  return f.format(d); // YYYY-MM-DD in KST
+}
+function ddayInfo(closeIso, now){
+  var close = new Date(closeIso);
+  var diffMs = close.getTime() - now.getTime();
+  var todayK = kstDateOnly(now), closeK = kstDateOnly(close);
+  var dayDiff = Math.round((new Date(closeK+'T00:00:00+09:00') - new Date(todayK+'T00:00:00+09:00'))/86400000);
+  var label, cls;
+  if(dayDiff <= 0){ label = 'D-Day · 오늘 마감'; cls='soon'; }
+  else if(dayDiff === 1){ label = 'D-1'; cls='soon'; }
+  else if(dayDiff <= 3){ label = 'D-' + dayDiff; cls='mid'; }
+  else { label = 'D-' + dayDiff; cls='far'; }
+  var hrs = Math.floor(diffMs/3600000);
+  var remain = hrs >= 24 ? '' : ' · ' + hrs + '시간 남음';
+  if(hrs < 24 && hrs >= 0){ var m = Math.floor((diffMs%3600000)/60000); remain = ' · ' + hrs + '시간 ' + m + '분 남음'; }
+  return {label: label + remain, cls: cls, diffMs: diffMs, dayDiff: dayDiff};
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function rowHtml(n, now){
+  var dd = ddayInfo(n.close, now);
+  var typeCell = n.type ? esc(n.type) : '<span style="color:var(--muted)">원본 데이터에 업종 없음</span>';
+  return '<tr>'
+    + '<td class="c-title" data-label="공고명"><a class="ntce" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.name) + '</a><div class="no">' + esc(n.no) + (n.ord && n.ord!=='000' ? ' · 차수 ' + esc(n.ord) : '') + '</div></td>'
+    + '<td data-label="지역">' + esc(n.region) + '</td>'
+    + '<td data-label="공고기관">' + esc(n.instt) + '</td>'
+    + '<td class="amt" data-label="추정가격"><span class="won">' + fmtWon(n.presmpt) + '</span><span class="eok">' + fmtEok(n.presmpt) + '</span></td>'
+    + '<td class="amt" data-label="예산금액"><span class="won">' + fmtWon(n.bdgt) + '</span><span class="eok">' + fmtEok(n.bdgt) + '</span></td>'
+    + '<td data-label="입찰 마감"><span class="dt">' + fmtDt(n.close) + '</span><br><span class="dday ' + dd.cls + '">' + esc(dd.label) + '</span></td>'
+    + '<td data-label="개찰일시"><span class="dt">' + fmtDt(n.open) + '</span></td>'
+    + '<td data-label="업종">' + typeCell + '</td>'
+    + '</tr>';
+}
+function tableHtml(list, now){
+  if(!list.length) return null;
+  var rows = list.map(function(n){ return rowHtml(n, now); }).join('');
+  return '<div class="tblwrap"><table><thead><tr>'
+    + '<th>공고명 · 공고번호</th><th>지역</th><th>공고기관</th><th class="amt-h">추정가격</th><th class="amt-h">예산금액</th><th>입찰 마감일시</th><th>개찰일시</th><th>업종</th>'
+    + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+function emptyHtml(title, desc){
+  return '<div class="empty"><strong>' + esc(title) + '</strong>' + esc(desc) + '</div>';
+}
+
+function fmtRate(r){
+  var s = String(r);
+  if(s.indexOf('.') !== -1) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s + '%';
+}
+function myRowHtml(n, now){
+  var opened = new Date(n.open).getTime() <= now.getTime();
+  var statusCell;
+  if(n.winner){
+    statusCell = '<span class="status done">개찰완료</span>'
+      + '<div class="winner">1순위 <span class="wname">' + esc(n.winner.name) + '</span><br>'
+      + '<span class="wamt">' + fmtWon(n.winner.amt) + ' · ' + fmtRate(n.winner.rate) + '</span>'
+      + '<span class="wmeta">참가 ' + n.winner.partcpnt.toLocaleString('ko-KR') + '개사 · 낙찰자 최종 결정 전</span></div>';
+  } else if(opened){
+    statusCell = '<span class="status past">개찰 시간 지남</span><div class="status-note">개찰결과 확인 중</div>';
+  } else {
+    statusCell = '<span class="status">개찰 전</span>';
+  }
+  return '<tr' + (opened ? ' class="past-open"' : '') + '>'
+    + '<td data-label="공고번호"><span class="no" style="font-size:13.5px;color:var(--text)">' + esc(n.no) + '</span></td>'
+    + '<td data-label="업무구분">' + esc(n.kind) + '</td>'
+    + '<td class="c-title" data-label="공고명"><a class="ntce" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.name) + '</a></td>'
+    + '<td data-label="기관">' + esc(n.instt) + '</td>'
+    + '<td class="amt" data-label="추정가격"><span class="won">' + fmtWon(n.presmpt) + '</span><span class="eok">' + fmtEok(n.presmpt) + '</span></td>'
+    + '<td data-label="입찰 마감일시"><span class="dt">' + fmtDt(n.close) + '</span></td>'
+    + '<td data-label="개찰일시"><span class="dt">' + fmtDt(n.open) + '</span></td>'
+    + '<td data-label="결과 상태">' + statusCell + '</td>'
+    + '</tr>';
+}
+function myTableHtml(now){
+  var list = MY_BIDS.slice().sort(function(a,b){ return new Date(a.open)-new Date(b.open); });
+  var rows = list.map(function(n){ return myRowHtml(n, now); }).join('');
+  return '<div class="tblwrap"><table><thead><tr>'
+    + '<th>공고번호</th><th>업무구분</th><th>공고명</th><th>기관</th><th class="amt-h">추정가격</th><th>입찰 마감일시</th><th>개찰일시</th><th>결과 상태</th>'
+    + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+function render(){
+  var now = new Date();
+  document.getElementById('nowKst').textContent = kstParts(now) + ' KST';
+
+  // 조건 판정: 시흥시는 금액 무관 전체, 시흥 외 경기도는 추정가격 2억 이상만
+  // 긴급누수복구는 시흥시 건만 포함 (시흥 외 경기도 지역은 해당 지역 업체만 입찰 가능)
+  // 입찰 가능 판정: 마감일시(KST)가 현재 시각보다 뒤인 공고만
+  var biddable = NOTICES.filter(function(n){
+    var isSiheung = n.region.indexOf('시흥시') !== -1;
+    if(n.name.indexOf('긴급누수복구') !== -1 && !isSiheung) return false;
+    if(!isSiheung && n.presmpt < 200000000) return false;
+    return new Date(n.close).getTime() > now.getTime();
+  });
+  var expiredCount = NOTICES.length - biddable.length;
+
+  var q = document.getElementById('q').value.trim().toLowerCase();
+  var region = document.getElementById('region').value;
+  var sort = document.getElementById('sort').value;
+
+  function passes(n){
+    if(region && n.region !== region) return false;
+    if(q){
+      var hay = (n.name + ' ' + n.no + ' ' + n.instt + ' ' + n.region).toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+  function sorter(a,b){
+    if(sort==='closeAsc') return new Date(a.close)-new Date(b.close);
+    if(sort==='closeDesc') return new Date(b.close)-new Date(a.close);
+    if(sort==='amtDesc') return b.presmpt-a.presmpt;
+    if(sort==='amtAsc') return a.presmpt-b.presmpt;
+    return 0;
+  }
+
+  var listS = biddable.filter(function(n){ return n.bucketS; }).filter(passes).sort(sorter);
+  var listO = biddable.filter(function(n){ return n.bucketO; }).filter(passes).sort(sorter);
+  var listAll = biddable.filter(passes).sort(sorter);
+
+  // 요약 건수: 검색/필터와 무관하게 현재 입찰 가능 기준
+  var cntS = biddable.filter(function(n){ return n.bucketS; }).length;
+  var cntO = biddable.filter(function(n){ return n.bucketO; }).length;
+  var cntSoon = biddable.filter(function(n){ return (new Date(n.close)-now) <= 72*3600000; }).length;
+  document.getElementById('cntS').textContent = cntS;
+  document.getElementById('cntO').textContent = cntO;
+  document.getElementById('cntAll').textContent = biddable.length;
+  document.getElementById('cntSoon').textContent = cntSoon;
+
+  document.getElementById('secSCnt').textContent = listS.length + '건';
+  document.getElementById('secOCnt').textContent = listO.length + '건';
+  document.getElementById('secAllCnt').textContent = listAll.length + '건';
+
+  var filtered = (q || region);
+  document.getElementById('listS').innerHTML = tableHtml(listS, now) ||
+    emptyHtml('현재 투찰 가능한 시흥시 상하수도 공고가 없습니다', filtered ? '검색·필터 조건에 맞는 입찰 가능 공고가 없습니다.' : '스냅샷 기준 시흥시 공고는 0건입니다. 새 공고가 나오면 매일 09:00 KST 추출에 반영됩니다.');
+  document.getElementById('listO').innerHTML = tableHtml(listO, now) ||
+    emptyHtml('표시할 공고가 없습니다', filtered ? '검색·필터 조건에 맞는 입찰 가능 공고가 없습니다.' : '현재 입찰 가능한 시흥 외 경기도 2억 이상 공고가 없습니다.');
+  document.getElementById('listAll').innerHTML = tableHtml(listAll, now) ||
+    emptyHtml('현재 입찰 가능한 공고가 없습니다', '스냅샷 조건 충족 1건의 마감일시가 지났습니다. 다음 자동 추출(매일 09:00 KST) 결과를 기다려 주세요.');
+
+  document.getElementById('secMyCnt').textContent = MY_BIDS.length + '건';
+  document.getElementById('listMy').innerHTML = myTableHtml(now);
+
+  var line = '현재 입찰 가능 ' + biddable.length + '건 표시 중';
+  if(expiredCount>0) line += ' · 마감 경과로 제외 ' + expiredCount + '건';
+  if(filtered) line += ' · 검색/필터 적용됨 (전체 목록 ' + listAll.length + '건)';
+  line += ' · 정렬: 마감일 순이 기본입니다.';
+  document.getElementById('resultLine').textContent = line;
+}
+
+// 지역 필터 채우기 (스냅샷 전체 기준)
+(function(){
+  var seen = {};
+  NOTICES.forEach(function(n){ seen[n.region]=true; });
+  var sel = document.getElementById('region');
+  Object.keys(seen).sort().forEach(function(r){
+    var o = document.createElement('option'); o.value=r; o.textContent=r; sel.appendChild(o);
+  });
+})();
+
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('region').addEventListener('change', render);
+document.getElementById('sort').addEventListener('change', render);
+render();
+setInterval(render, 60000);
+</script>
+</body>
+</html>
