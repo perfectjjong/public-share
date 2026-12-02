@@ -109,6 +109,12 @@
   @media(max-width:860px){ tbody tr.past-open{background:var(--warn-soft)} }
   footer{margin-top:34px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
   .hidden-row{display:none!important}
+  .fold{margin-top:14px}
+  .fold>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary::before{content:"▸";transition:transform .15s}
+  .fold[open]>summary::before{transform:rotate(90deg)}
+  .fold[open]>summary{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -136,6 +142,8 @@
       </div>
     </div>
 
+    <details class="fold">
+      <summary>추출 조건 보기</summary>
     <div class="criteria" aria-label="추출 기준">
       <span>공고명에 상수도·하수도 포함</span>
       <span>시흥시: 금액 무관 전체</span>
@@ -146,6 +154,7 @@
       <span>출처: 나라장터 (공공데이터포털 API)</span>
     </div>
     <p class="note"><strong>조건은 두 갈래입니다.</strong> ① 시흥시는 금액과 상관없이 상하수도 공고 전체를 보여줍니다. ② 시흥 외 경기도 지역은 추정가격 2억 원 이상인 공고만 보여줍니다. 긴급누수복구는 시흥시 건만 포함하고, 시흥 외 경기도 지역 건은 해당 지역 업체만 입찰할 수 있어 제외합니다. 공고명을 누르면 나라장터 상세 공고로 이동합니다. 입찰 제출은 사업자 인증서 서명과 본인 신원확인이 필요해 이 대시보드에서는 공고 확인까지만 다룹니다.</p>
+    </details>
   </header>
 
   <div class="cards" role="group" aria-label="요약">
