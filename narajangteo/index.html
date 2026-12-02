@@ -67,8 +67,10 @@
   .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;color:var(--muted);font-size:14.5px}
   .empty strong{color:var(--text);display:block;font-size:15.5px;margin-bottom:4px}
   /* table */
-  .tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:14px}
+  @media(min-width:1025px){table{min-width:980px}}
+  td[data-label="지역"],td[data-label="공고기관"],td[data-label="기관"]{white-space:nowrap}
   thead th{background:var(--surface2);text-align:left;padding:11px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
   tbody td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
   tbody tr:last-child td{border-bottom:none}
@@ -85,7 +87,7 @@
   .dday.far{background:var(--accent-soft);color:var(--accent)}
   .dt{white-space:nowrap;font-variant-numeric:tabular-nums}
   .dt .t{color:var(--muted);font-size:13px}
-  @media(max-width:860px){
+  @media(max-width:1024px){
     table,thead,tbody,tr,td{display:block;width:100%}
     thead{display:none}
     tbody td{border-bottom:none;padding:4px 14px}
@@ -107,7 +109,7 @@
   .winner .wamt{font-variant-numeric:tabular-nums;white-space:nowrap}
   .winner .wmeta{display:block;font-size:12.5px;color:var(--muted)}
   tbody tr.past-open td{background:var(--warn-soft)}
-  @media(max-width:860px){ tbody tr.past-open{background:var(--warn-soft)} }
+  @media(max-width:1024px){ tbody tr.past-open{background:var(--warn-soft)} }
   footer{margin-top:34px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
   .hidden-row{display:none!important}
   .fold{margin-top:14px}
@@ -269,6 +271,10 @@ function fmtEok(n){
   var s = (Math.round(e*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2});
   return '약 ' + s + '억 원';
 }
+function fmtEokNum(n){
+  var e = n/100000000;
+  return (Math.round(e*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2});
+}
 function kstParts(d){
   var f = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short'});
   return f.format(d);
@@ -302,7 +308,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 
 function rowHtml(n, now, idx){
   var dd = ddayInfo(n.close, now);
-  var bidCell = n.bid ? '<span class="won"><strong>' + fmtWon(n.bid.amt) + '</strong></span><span class="eok">하한선 예상 ' + fmtWon(n.bid.low) + ' ~ ' + fmtWon(n.bid.high) + '</span>' : '<span style="color:var(--muted)">—</span>';
+  var bidCell = n.bid ? '<span class="won"><strong>' + fmtWon(n.bid.amt) + '</strong></span><span class="eok">하한선 예상 약 ' + fmtEokNum(n.bid.low) + '억 ~ ' + fmtEokNum(n.bid.high) + '억 원</span>' : '<span style="color:var(--muted)">—</span>';
   return '<tr>'
     + '<td class="no-col" data-label="No.">' + (idx+1) + '</td>'
     + '<td class="c-title" data-label="공고명"><a class="ntce" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.name) + '</a><div class="no">' + esc(n.no) + (n.ord && n.ord!=='000' ? ' · 차수 ' + esc(n.ord) : '') + '</div></td>'
