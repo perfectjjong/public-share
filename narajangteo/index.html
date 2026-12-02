@@ -206,7 +206,7 @@
 
   <section class="block" id="secAll">
     <div class="sec-head"><h2>1. 입찰 가능 리스트 / 입찰전 목록</h2><span class="cnt" id="secAllCnt"></span><span class="hint">마감이 지난 공고는 자동으로 빠집니다</span></div>
-    <p class="sec-desc">조건 충족 공고 중 현재 입찰 가능한 공고와, 아직 투찰 기록이 없는 참여 예정 공고(용인 배수관로, 양평 소규모수도시설 용역)를 함께 마감일 순으로 표시합니다. 조건은 그대로입니다: 시흥시는 금액 무관 전체, 시흥 외 경기도는 추정가격 200,000,000원 이상만, 긴급누수복구는 시흥시 건만 포함합니다. 업종은 원본 데이터(mainCnsttyNm) 값을 그대로 표시합니다.</p>
+    <p class="sec-desc">조건 충족 공고 중 현재 입찰 가능한 공고와, 아직 투찰 기록이 없는 참여 예정 공고(용인 배수관로, 양평 소규모수도시설 용역)를 함께 마감일 순으로 표시합니다. 조건은 그대로입니다: 시흥시는 금액 무관 전체, 시흥 외 경기도는 추정가격 200,000,000원 이상만, 긴급누수복구는 시흥시 건만 포함합니다. 입찰가 제안은 기초금액 × 낙찰하한율로 계산한 예상 하한가에 약 1%를 더한 금액입니다(예정가격은 기초금액과 같다고 가정하고 복수예비가격 ±3% 범위를 하한선 예상에 반영했습니다). A값(복수예비가격 평균)은 개찰 전에는 확인할 수 없어 제안은 추정치입니다. 용인 건의 예산금액 362,600,000원에는 관급자재 114,330,000원이 포함돼 있어, 제안가는 기초금액 248,270,000원 기준으로 계산했습니다. 최종 투찰 전에는 나라장터 상세 공고에서 기초금액·하한율을 다시 확인하세요.</p>
     <div id="listAll"></div>
   </section>
 
@@ -234,10 +234,15 @@
 </div>
 
 <script>
+// 입찰 가능 공고 3건 · 마감일 오름차순
+// base는 기초금액(부가세 포함), bid는 입찰가 제안입니다. bid.amt는 제안금액, bid.low/high는 예상 하한선 범위입니다.
+// 제안 계산: 예상 하한가 = base × 낙찰하한율(예정가격 = 기초금액 가정), 제안 = 예상 하한가 + 약 1%.
+// 하한율: 과천·용인 89.745%(공사, 공고 기준), 양평 86.745%(용역, 상세 페이지 확인). A값은 개찰 전 확인 불가라 제안은 추정치입니다.
+// type(업종)은 원본 데이터로만 남기고 표에는 표시하지 않습니다.
 var NOTICES = [
-{"no":"R26BK01857936","ord":"000","name":"2027년 하수도 준설공사(연간단가)","instt":"경기도 과천시","region":"경기도 과천시","type":"상ㆍ하수도설비공사업","presmpt":342720000,"bdgt":376992000,"close":"2026-12-04T10:00:00+09:00","open":"2026-12-04T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857936&bidPbancOrd=000","bucketS":false,"bucketO":true},
-{"no":"R26BK01860785","ord":"000","name":"양지읍 제일리 291번지 일원 배수관로 설치공사","instt":"경기도 용인시","region":"경기도 용인시","type":"상ㆍ하수도설비공사업","presmpt":225700000,"bdgt":362600000,"close":"2026-12-07T11:00:00+09:00","open":"2026-12-07T12:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860785&bidPbancOrd=000","bucketS":false,"bucketO":true},
-{"no":"R26BK01863412","ord":"000","name":"2027년 양평군 소규모수도시설 운영·관리용역","instt":"경기도 양평군 수도사업소","region":"경기도 양평군","presmpt":230818180,"close":"2026-12-08T10:00:00+09:00","open":"2026-12-08T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863412&bidPbancOrd=000","bucketS":false,"bucketO":true}
+{"no":"R26BK01857936","ord":"000","name":"2027년 하수도 준설공사(연간단가)","instt":"경기도 과천시","region":"경기도 과천시","type":"상ㆍ하수도설비공사업","presmpt":342720000,"bdgt":376992000,"base":376992000,"bid":{"amt":343000000,"low":328182000,"high":348481000},"close":"2026-12-04T10:00:00+09:00","open":"2026-12-04T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857936&bidPbancOrd=000","bucketS":false,"bucketO":true},
+{"no":"R26BK01860785","ord":"000","name":"양지읍 제일리 291번지 일원 배수관로 설치공사","instt":"경기도 용인시","region":"경기도 용인시","type":"상ㆍ하수도설비공사업","presmpt":225700000,"bdgt":362600000,"base":248270000,"bid":{"amt":225000000,"low":216126000,"high":229494000},"close":"2026-12-07T11:00:00+09:00","open":"2026-12-07T12:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860785&bidPbancOrd=000","bucketS":false,"bucketO":true},
+{"no":"R26BK01863412","ord":"000","name":"2027년 양평군 소규모수도시설 운영·관리용역","instt":"경기도 양평군 수도사업소","region":"경기도 양평군","presmpt":230818180,"base":253900000,"bid":{"amt":222500000,"low":213638000,"high":226853000},"close":"2026-12-08T10:00:00+09:00","open":"2026-12-08T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863412&bidPbancOrd=000","bucketS":false,"bucketO":true}
 ];
 
 // 내가 참여한 공고 9건 · 개찰일시 오름차순
@@ -297,7 +302,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 
 function rowHtml(n, now, idx){
   var dd = ddayInfo(n.close, now);
-  var typeCell = n.type ? esc(n.type) : '<span style="color:var(--muted)">원본 데이터에 업종 없음</span>';
+  var bidCell = n.bid ? '<span class="won"><strong>' + fmtWon(n.bid.amt) + '</strong></span><span class="eok">하한선 예상 ' + fmtWon(n.bid.low) + ' ~ ' + fmtWon(n.bid.high) + '</span>' : '<span style="color:var(--muted)">—</span>';
   return '<tr>'
     + '<td class="no-col" data-label="No.">' + (idx+1) + '</td>'
     + '<td class="c-title" data-label="공고명"><a class="ntce" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.name) + '</a><div class="no">' + esc(n.no) + (n.ord && n.ord!=='000' ? ' · 차수 ' + esc(n.ord) : '') + '</div></td>'
@@ -307,14 +312,14 @@ function rowHtml(n, now, idx){
     + '<td class="amt" data-label="예산금액">' + (n.bdgt ? '<span class="won">' + fmtWon(n.bdgt) + '</span><span class="eok">' + fmtEok(n.bdgt) + '</span>' : '<span style="color:var(--muted)">—</span>') + '</td>'
     + '<td data-label="입찰 마감"><span class="dt">' + fmtDt(n.close) + '</span><br><span class="dday ' + dd.cls + '">' + esc(dd.label) + '</span></td>'
     + '<td data-label="개찰일시"><span class="dt">' + fmtDt(n.open) + '</span></td>'
-    + '<td data-label="업종">' + typeCell + '</td>'
+    + '<td class="amt" data-label="입찰가 제안">' + bidCell + '</td>'
     + '</tr>';
 }
 function tableHtml(list, now){
   if(!list.length) return null;
   var rows = list.map(function(n,i){ return rowHtml(n, now, i); }).join('');
   return '<div class="tblwrap"><table><thead><tr>'
-    + '<th>No.</th><th>공고명 · 공고번호</th><th>지역</th><th>공고기관</th><th class="amt-h">추정가격</th><th class="amt-h">예산금액</th><th>입찰 마감일시</th><th>개찰일시</th><th>업종</th>'
+    + '<th>No.</th><th>공고명 · 공고번호</th><th>지역</th><th>공고기관</th><th class="amt-h">추정가격</th><th class="amt-h">예산금액</th><th>입찰 마감일시</th><th>개찰일시</th><th class="amt-h">입찰가 제안</th>'
     + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 function emptyHtml(title, desc){
