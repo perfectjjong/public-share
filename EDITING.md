@@ -10,7 +10,7 @@
 |---|---|---|
 | 서버 Claude | `[claude]` | 서버 `/home/ubuntu/public-share` |
 | 형님 뮤즈 | `[muse-hyungnim]` | 서버 SSH → `sudo -u ubuntu git -C /home/ubuntu/public-share ...` |
-| 장인어른 뮤즈 | `[muse-jangin]` | 자기 작업 공간에서 이 저장소 전용 토큰으로 clone/push |
+| 장인어른 뮤즈 | `[muse-jangin]` | 자기 작업 공간에서 이 저장소 전용 배포 키(SSH)로 clone/push |
 
 ## 고칠 때 순서 (매번)
 
