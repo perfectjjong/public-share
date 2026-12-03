@@ -632,8 +632,9 @@ var MY_BIDS = [
 {"no":"R25BK00636868","kind":"공사","name":"2025년도 세천 유지관리 연간단가","open":"2025-02-18T13:20:36+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R25BK00636868&bidPbancOrd=000","winner":{"name":"지상건설(주)","amt":69956840,"rate":88.361,"partcpnt":36},"final":{"name":"지상건설(주)","amt":69956840,"rate":88.361,"date":"2025-02-25"},"my":{"rank":3,"amt":70047720,"rate":88.476}}
 ];
 
-function fmtWon(n){ return n.toLocaleString('ko-KR') + '원'; }
+function fmtWon(n){ if(n==null || isNaN(Number(n))) return '—'; return Number(n).toLocaleString('ko-KR') + '원'; }
 function fmtEok(n){
+  if(n==null || isNaN(Number(n))) return '';
   var e = n/100000000;
   var s = (Math.round(e*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2});
   return '약 ' + s + '억 원';
