@@ -658,7 +658,7 @@ function kstParts(d){
 }
 function fmtDt(iso){
   var d = new Date(iso);
-  var f = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',weekday:'short'});
+  var f = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'});
   var t = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false});
   return f.format(d) + ' <span class="t">' + t.format(d) + '</span>';
 }
