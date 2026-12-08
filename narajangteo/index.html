@@ -122,8 +122,8 @@
     <div class="basebox">
       <div class="base">
         <div class="k">기준일자 · 기준 시각 (데이터 스냅샷)</div>
-        <div class="v">2026년 12월 2일 (수) 01:45 KST</div>
-        <div class="d">최근 45일 공사 공고 21,463건 중 새 조건 충족 1건 (시흥 외 2억 미만 12건 · 시흥 외 긴급누수복구 8건 제외)</div>
+        <div class="v">2026년 12월 8일 (화) 08:58 KST</div>
+        <div class="d">최근 45일 공사 공고 22,478건 중 조건 충족 8건 (시흥시 1건 · 시흥 외 2억 이상 7건)</div>
       </div>
       <div class="base">
         <div class="k">현재 시각 (KST) · 입찰 가능 판정 기준</div>
@@ -133,7 +133,7 @@
       <div class="base">
         <div class="k">매일 자동 추출</div>
         <div class="v">매일 09:00 KST</div>
-        <div class="d">이 페이지는 2026-12-02 01:45 KST 스냅샷이며, 다음 추출 결과가 반영되면 갱신됩니다.</div>
+        <div class="d">이 페이지는 2026-12-08 08:58 KST 스냅샷이며, 다음 추출 결과가 반영되면 갱신됩니다.</div>
       </div>
     </div>
 
@@ -156,7 +156,7 @@
     <div class="card hl">
       <div class="label">시흥시 · 금액 무관 전체</div>
       <div class="num"><span id="cntS">–</span><small> 건</small></div>
-      <div class="desc">스냅샷 기준 0건 · 현재 입찰 가능 건수</div>
+      <div class="desc">스냅샷 기준 1건 · 현재 입찰 가능 건수</div>
     </div>
     <div class="card">
       <div class="label">시흥 외 경기도 · 추정가격 2억 이상</div>
@@ -231,27 +231,30 @@
   <footer>
     <details class="fold">
       <summary>데이터 기준·안내 보기</summary>
-    데이터 기준: 2026-12-02 01:45 KST 스냅샷 (최근 45일, 전체 공사 공고 21,463건 수집). 조건: 시흥시는 금액 무관 전체, 시흥 외 경기도는 추정가격 2억 원 이상만 — 충족 1건, 제외 20건 (파주 10건·용인 변류실 2건은 시흥 외 2억 미만, 용인 긴급누수복구 8건은 시흥 외 지역이라 제외). 매일 09:00 KST에 같은 기준으로 자동 추출합니다. 마감 D-day와 입찰 가능 여부는 이 페이지를 여는 순간의 한국시간(KST) 기준으로 계산합니다. 금액 단위는 원이며, 억 단위는 참고용 요약입니다. 실제 투찰 전에는 나라장터 상세 공고에서 자격·업종·지역제한을 반드시 다시 확인하세요.
+    데이터 기준: 2026-12-08 08:58 KST 스냅샷 (최근 45일, 전체 공사 공고 22,478건 수집). 조건: 시흥시는 금액 무관 전체, 시흥 외 경기도는 추정가격 2억 원 이상만. 공고명에 '상수도/하수도'가 없는 하수관로·차집관로 건은 넓힌 조회(상수·하수·오수·차집·관로)로 추가 확인했습니다. 매일 09:00 KST에 같은 기준으로 자동 추출합니다. 마감 D-day와 입찰 가능 여부는 이 페이지를 여는 순간의 한국시간(KST) 기준으로 계산합니다. 금액 단위는 원이며, 억 단위는 참고용 요약입니다. 실제 투찰 전에는 나라장터 상세 공고에서 자격·업종·지역제한을 반드시 다시 확인하세요.
     </details>
   </footer>
 </div>
 
 <script>
-// 입찰 가능 공고 5건 · 마감일 오름차순 — 아직 투찰 기록이 없는 공고만 표시합니다. 이미 투찰한 공고는 MY_BIDS(2번)에만 표시합니다.
+// 입찰 가능 공고 8건 · 마감일 오름차순 — 아직 투찰 기록이 없는 공고만 표시합니다. 이미 투찰한 공고는 MY_BIDS(2번)에만 표시합니다.
 // base는 기초금액(부가세 포함), bid는 입찰가 제안입니다. bid.amt는 제안금액, bid.low/high는 예상 하한선 범위입니다.
 // 제안 계산: 예상 하한가 = base × 낙찰하한율(예정가격 = 기초금액 가정), 제안 = 예상 하한가 + 약 1%.
 // 하한율: 용인 89.745%(공사, 공고 기준), 양평 86.745%(용역, 상세 페이지 확인). A값은 개찰 전 확인 불가라 제안은 추정치입니다.
 // type(업종)은 원본 데이터로만 남기고 표에는 표시하지 않습니다.
 var NOTICES = [
-{"no":"R26BK01881578","ord":"000","name":"지평면 송현4리 급수취약지역 상수도 보급사업","instt":"경기도 양평군 수도사업소","region":"경기도 양평군","presmpt":332350000,"bdgt":592432000,"base":365585000,"bid":{"amt":331400000,"low":318251000,"high":337937000},"close":"2026-12-11T10:00:00+09:00","open":"2026-12-11T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881578&bidPbancOrd=000","bucketS":false,"bucketO":true},
-{"no":"R26BK01885444","ord":"000","name":"2027년 동부하수처리구역 하수도유지보수 단가공사","instt":"경기도 오산시 환경사업소","region":"경기도 오산시","presmpt":363636364,"bdgt":400000000,"base":400000000,"bid":{"amt":362600000,"low":348211000,"high":369749000},"close":"2026-12-15T10:00:00+09:00","open":"2026-12-15T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01885444&bidPbancOrd=000","bucketS":false,"bucketO":true},
-{"no":"R26BK01885785","ord":"000","name":"2027년 중부하수처리구역 하수도유지보수 단가공사","instt":"경기도 오산시 환경사업소","region":"경기도 오산시","presmpt":363636364,"bdgt":400000000,"base":400000000,"bid":{"amt":362600000,"low":348211000,"high":369749000},"close":"2026-12-15T10:00:00+09:00","open":"2026-12-15T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01885785&bidPbancOrd=000","bucketS":false,"bucketO":true},
-{"no":"R26BK01885840","ord":"000","name":"2027년 북부하수처리구역 하수도유지보수 단가공사","instt":"경기도 오산시 환경사업소","region":"경기도 오산시","presmpt":272727273,"bdgt":300000000,"base":300000000,"bid":{"amt":271900000,"low":261158000,"high":277312000},"close":"2026-12-15T10:00:00+09:00","open":"2026-12-15T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01885840&bidPbancOrd=000","bucketS":false,"bucketO":true},
-{"no":"R26BK01879535","ord":"000","name":"2027년 하수도 준설공사 단가계약","instt":"경기도 하남시 친환경사업소","region":"경기도 하남시","presmpt":270470000,"bdgt":297517000,"base":297517000,"bid":{"amt":269700000,"low":258996000,"high":275017000},"close":"2026-12-16T10:00:00+09:00","open":"2026-12-16T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01879535&bidPbancOrd=000","bucketS":false,"bucketO":true}
+{"no": "R26BK01863571", "ord": "000", "name": "합정주공 재건축 하수관로 정비공사", "instt": "경기도 평택시 상하수도사업소", "region": "경기도 평택시", "type": "상ㆍ하수도설비공사업", "presmpt": 1090714546, "bdgt": 1272670000, "base": 1199786000, "bid": {"amt": 1088000000, "low": 1044446000, "high": 1109050000}, "close": "2026-12-09T10:00:00+09:00", "open": "2026-12-09T11:00:00+09:00", "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863571&bidPbancOrd=000", "bucketS": false, "bucketO": true},
+{"no": "R26BK01841657", "ord": "000", "name": "의정부시 노후 상수관로(배수관로) 개선사업 공사", "instt": "조달청 서울지방조달청", "region": "경기도 의정부시", "type": "토목공사업", "presmpt": 14070330000, "bdgt": 22249363000, "close": "2026-12-10T10:00:00+09:00", "open": "2026-12-10T11:00:00+09:00", "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01841657&bidPbancOrd=000", "bucketS": false, "bucketO": true},
+{"no": "R26BK01881114", "ord": "000", "name": "시화호 유입하천 차집시설 설치공사(토목)", "instt": "경기도 시흥시", "region": "경기도 시흥시", "presmpt": 169454545, "bdgt": 206884000, "close": "2026-12-10T10:00:00+09:00", "open": "2026-12-10T11:00:00+09:00", "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881114&bidPbancOrd=000", "bucketS": true, "bucketO": false},
+{"no": "R26BK01881578", "ord": "000", "name": "지평면 송현4리 급수취약지역 상수도 보급사업", "instt": "경기도 양평군 수도사업소", "region": "경기도 양평군", "presmpt": 332350000, "bdgt": 592432000, "base": 365585000, "bid": {"amt": 331400000, "low": 318251000, "high": 337937000}, "close": "2026-12-11T10:00:00+09:00", "open": "2026-12-11T11:00:00+09:00", "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881578&bidPbancOrd=000", "bucketS": false, "bucketO": true},
+{"no": "R26BK01885444", "ord": "000", "name": "2027년 동부하수처리구역 하수도유지보수 단가공사", "instt": "경기도 오산시 환경사업소", "region": "경기도 오산시", "presmpt": 363636364, "bdgt": 400000000, "base": 400000000, "bid": {"amt": 362600000, "low": 348211000, "high": 369749000}, "close": "2026-12-15T10:00:00+09:00", "open": "2026-12-15T11:00:00+09:00", "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01885444&bidPbancOrd=000", "bucketS": false, "bucketO": true},
+{"no": "R26BK01885785", "ord": "000", "name": "2027년 중부하수처리구역 하수도유지보수 단가공사", "instt": "경기도 오산시 환경사업소", "region": "경기도 오산시", "presmpt": 363636364, "bdgt": 400000000, "base": 400000000, "bid": {"amt": 362600000, "low": 348211000, "high": 369749000}, "close": "2026-12-15T10:00:00+09:00", "open": "2026-12-15T11:00:00+09:00", "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01885785&bidPbancOrd=000", "bucketS": false, "bucketO": true},
+{"no": "R26BK01885840", "ord": "000", "name": "2027년 북부하수처리구역 하수도유지보수 단가공사", "instt": "경기도 오산시 환경사업소", "region": "경기도 오산시", "presmpt": 272727273, "bdgt": 300000000, "base": 300000000, "bid": {"amt": 271900000, "low": 261158000, "high": 277312000}, "close": "2026-12-15T10:00:00+09:00", "open": "2026-12-15T11:00:00+09:00", "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01885840&bidPbancOrd=000", "bucketS": false, "bucketO": true},
+{"no": "R26BK01879535", "ord": "000", "name": "2027년 하수도 준설공사 단가계약", "instt": "경기도 하남시 친환경사업소", "region": "경기도 하남시", "presmpt": 270470000, "bdgt": 297517000, "base": 297517000, "bid": {"amt": 269700000, "low": 258996000, "high": 275017000}, "close": "2026-12-16T10:00:00+09:00", "open": "2026-12-16T11:00:00+09:00", "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01879535&bidPbancOrd=000", "bucketS": false, "bucketO": true}
 ];
 
 // 내가 참여한 공고 385건(추적 11건 + 과거 최종 종료 374건) · 개찰일시 오름차순
-// 개찰결과: 나라장터 낙찰정보서비스 조회 (2026-12-02 KST 확인, 매일 확인해 갱신)
+// 개찰결과: 나라장터 낙찰정보서비스 조회 (2026-12-08 KST 확인, 매일 확인해 갱신)
 // 과거 최종 종료 374건(2025년 183건, 2026년 191건): 나라장터 '나의 투찰 개찰 내역' 목록 확인 + 낙찰정보서비스 API로 낙찰자·순위 조회. 373건 낙찰자 확정, 1건(R26BK01308008)은 개찰 1순위를 낙찰자로 표시. 과거 건은 기관·추정가격·입찰 마감일시 정보가 없어 '—'로 표시합니다.
 // 구분은 데이터 필드로 자동 판정합니다: final 있음 → 4번 최종 종료, winner 있음 → 3번 개찰 완료, 둘 다 없음 → 2번 개찰 전
 // 낙찰자 결정이 확인되면 해당 건에 final을 추가하세요. 형식: {"name":"낙찰자명","amt":낙찰금액(숫자),"rate":낙찰률(숫자),"date":"최종낙찰일 YYYY-MM-DD"}
