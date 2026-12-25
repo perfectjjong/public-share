@@ -237,14 +237,19 @@
 </div>
 
 <script>
-// 입찰 가능 공고 2건 · 마감일 오름차순 — 아직 투찰 기록이 없는 공고만 표시합니다. 이미 투찰한 공고는 MY_BIDS(2번)에만 표시합니다.
+// 입찰 가능 공고 7건 · 마감일 오름차순 — 아직 투찰 기록이 없는 공고만 표시합니다. 이미 투찰한 공고는 MY_BIDS(2번)에만 표시합니다.
 // base는 기초금액(부가세 포함), bid는 입찰가 제안입니다. bid.amt는 제안금액, bid.low/high는 예상 하한선 범위입니다.
 // 제안 계산: 예상 하한가 = base × 낙찰하한율(예정가격 = 기초금액 가정), 제안 = 예상 하한가 + 약 1%.
 // 하한율: 용인 89.745%(공사, 공고 기준), 양평 86.745%(용역, 상세 페이지 확인). 의정부 81.995%(적격심사, 추정 100~300억 구간, 2025.7.1 개정 기준 — 상세 페이지 미표시라 추정치), 시화호 89.745%(소액수의 공사, 2025.5.1 개정 기준 — 상세 페이지 미표시라 추정치). A값은 개찰 전 확인 불가라 제안은 추정치입니다.
 // type(업종)은 원본 데이터로만 남기고 표에는 표시하지 않습니다.
 var NOTICES = [
 {"no":"R26BK01898145","ord":"000","name":"대야역 일원 노후상수관로 교체공사","instt":"경기도 시흥시","region":"경기도 시흥시","presmpt":1328818182,"bdgt":1810480000,"base":1461700000,"bid":{"amt":1310200000,"low":1258270000,"high":1336101000},"close":"2026-12-28T10:00:00+09:00","open":"2026-12-28T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898145&bidPbancOrd=000","bucketS":true,"bucketO":false},
-{"no":"R26BK01898186","ord":"000","name":"소래어린이공원 일원 노후상수관로 교체공사","instt":"경기도 시흥시","region":"경기도 시흥시","presmpt":1197454546,"bdgt":1583240000,"close":"2026-12-28T10:00:00+09:00","open":"2026-12-28T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898186&bidPbancOrd=000","bucketS":true,"bucketO":false,"base":1317200000,"bid":{"amt":1180600000,"low":1133881000,"high":1204018000}}
+{"no":"R26BK01898186","ord":"000","name":"소래어린이공원 일원 노후상수관로 교체공사","instt":"경기도 시흥시","region":"경기도 시흥시","presmpt":1197454546,"bdgt":1583240000,"close":"2026-12-28T10:00:00+09:00","open":"2026-12-28T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898186&bidPbancOrd=000","bucketS":true,"bucketO":false,"base":1317200000,"bid":{"amt":1180600000,"low":1133881000,"high":1204018000}},
+{"no":"R26BK01921014","ord":"000","name":"2027년 화성시 효행구 오수관로 유지보수 단가공사","instt":"경기도 화성시 맑은물사업소","region":"경기도 화성시","presmpt":454545455,"bdgt":500000000,"base":500000000,"bid":{"amt":453200000,"low":435263000,"high":462187000},"close":"2026-12-30T10:00:00+09:00","open":"2026-12-30T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921014&bidPbancOrd=000","bucketS":false,"bucketO":true},
+{"no":"R26BK01924331","ord":"000","name":"2027년 화성시 병점구 오수관로 유지보수 단가공사","instt":"경기도 화성시 맑은물사업소","region":"경기도 화성시","presmpt":454545455,"bdgt":500000000,"base":500000000,"bid":{"amt":453200000,"low":435263000,"high":462187000},"close":"2026-12-30T10:00:00+09:00","open":"2026-12-30T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924331&bidPbancOrd=000","bucketS":false,"bucketO":true},
+{"no":"R26BK01924396","ord":"000","name":"2027년 화성시 만세구(남부권) 오수관로 유지보수 단가공사","instt":"경기도 화성시 맑은물사업소","region":"경기도 화성시","presmpt":454545455,"bdgt":500000000,"base":500000000,"bid":{"amt":453200000,"low":435263000,"high":462187000},"close":"2026-12-30T10:00:00+09:00","open":"2026-12-30T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924396&bidPbancOrd=000","bucketS":false,"bucketO":true},
+{"no":"R26BK01924431","ord":"000","name":"2027년 화성시 만세구(서부권) 오수관로 유지보수 단가공사","instt":"경기도 화성시 맑은물사업소","region":"경기도 화성시","presmpt":409090909,"bdgt":450000000,"base":450000000,"bid":{"amt":407900000,"low":391737000,"high":415968000},"close":"2026-12-30T10:00:00+09:00","open":"2026-12-30T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924431&bidPbancOrd=000","bucketS":false,"bucketO":true},
+{"no":"R26BK01924519","ord":"000","name":"2027년 화성시 동탄구 오수관로 유지보수 단가공사","instt":"경기도 화성시 맑은물사업소","region":"경기도 화성시","presmpt":272727273,"bdgt":300000000,"base":300000000,"bid":{"amt":271900000,"low":261158000,"high":277312000},"close":"2026-12-30T10:00:00+09:00","open":"2026-12-30T11:00:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924519&bidPbancOrd=000","bucketS":false,"bucketO":true}
 ];
 
 // 내가 참여한 공고 386건(추적 12건 + 과거 최종 종료 374건) · 개찰일시 오름차순
